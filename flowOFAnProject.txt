@@ -1,0 +1,70 @@
+                                            
+											
+											                CLIENT / POSTMAN
+														   │
+														   ▼
+												  ┌─────────────────┐
+												  │  Student Service │
+												  └─────────────────┘
+														   │
+														   ▼
+													Controller Layer
+												  (StudentController)
+														   │
+														   ▼
+													 DTO Layer
+											  (StudentRequestDTO / ResponseDTO)
+														   │
+														   ▼
+													 Service Layer
+												   (StudentService)
+														   │
+														   ▼
+													Repository Layer
+												(StudentRepository - JPA)
+														   │
+														   ▼
+													Database Layer
+													 (PostgreSQL)
+														   │
+														   ▼
+													 Kafka Producer
+												 (StudentKafkaProducer)
+														   │
+														   ▼
+											  ───────── Kafka Topic ─────────
+													 student-created
+														   │
+														   ▼
+													 Kafka Consumer
+												(StudentKafkaConsumer)
+														   │
+														   
+												  ┌─────────────────┐
+												  │  Billing Service │
+												  └─────────────────┘
+														   │
+														   ▼
+													 Consumer Layer
+												(StudentKafkaConsumer)
+														   │
+														   ▼
+													 DTO Layer
+													(StudentEventDTO)
+														   │
+														   ▼
+													 Service Layer
+													 (StudentService)
+														   │
+														   ▼
+												   Repository Layer
+										 StudentRepository / PaymentRepository /
+											  PaymentDetailsRepository
+														   │
+														   ▼
+													Database Layer
+													 (PostgreSQL)
+														   │
+														   ▼
+												   Tables Created
+											students | payments | payment_details

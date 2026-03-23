@@ -1,0 +1,166 @@
+
+
+                         ----kafka and zookeeper set up-------
+						 
+						 
+					1)	  download 
+						 kafka_2.13-3.7.0.tgz
+						 
+				    2)		 C:\kafka\kafka
+					        bin
+							config
+							libs
+							logs
+							
+				   3) Open Command Prompt
+
+						Navigate to Kafka directory:
+
+						cd C:\kafka\kafka			
+						
+				  4) Start Zookeeper
+
+						Kafka needs Zookeeper to manage brokers.
+
+						Run:
+
+						bin\windows\zookeeper-server-start.bat config\zookeeper.properties	
+	                  
+					  
+					  you will see logs like:
+
+						binding to port 0.0.0.0:2181
+
+						 Keep this window open
+						 
+				 5) 		Start Kafka Server
+
+						Open new command prompt.
+
+						Navigate to Kafka folder:
+
+						cd C:\kafka\kafka
+
+						Run Kafka broker:
+
+						bin\windows\kafka-server-start.bat config\server.properties
+
+						You will see many logs.
+
+						Example:
+
+						INFO KafkaServer started
+
+						 Keep this window open
+						 
+						 
+			   6) Create Kafka Topic
+
+						Open another command prompt.
+
+						Run:
+
+						bin\windows\kafka-topics.bat --create --topic student-created --bootstrap-server localhost:9092 --partitions 1 --replication-factor 1
+
+						Output:
+
+						Created topic student-created			 
+						
+			  7) Verify Topic
+
+					Run:
+
+					bin\windows\kafka-topics.bat --list --bootstrap-server localhost:9092
+
+					Output:
+
+					student-created
+
+					That confirms topic creation.			
+			
+            8) Start Kafka Consumer
+
+					Open new command prompt.
+
+					Run:
+
+					bin\windows\kafka-console-consumer.bat --topic student-created --from-beginning --bootstrap-server localhost:9092
+
+					Now the consumer waits for messages.			
+					
+			9) Start Kafka Producer
+
+				Open another command prompt.
+
+				Run:
+
+				bin\windows\kafka-console-producer.bat --topic student-created --bootstrap-server localhost:9092
+
+				Console will show:
+
+				>
+
+				Now type messages:
+
+				hello student
+				student created successfully
+
+				Press Enter after each message.
+
+				 ->Consumer Receives Message
+
+				Consumer window will show:
+
+				hello student
+				student created successfully
+
+				This confirms Kafka messaging works.
+
+			
+       10) Consumer Receives Message
+
+			Consumer window will show:
+
+			hello student
+			student created successfully
+
+			This confirms Kafka messaging works.			
+			
+			----------
+			
+			Window Structure (Important)
+
+				You should have 4 command windows running.
+
+				Window 1 → Zookeeper
+				Window 2 → Kafka Server
+				Window 3 → Consumer
+				Window 4 → Producer
+
+
+
+
+                             // Importent (Rather than changing group id ) for only new message 
+
+                             // also need to change ->  spring.kafka.consumer.auto-offset-reset=latest
+
+                                Alternative way
+
+                                 kafka-consumer-groups.bat --bootstrap-server localhost:9092 --group billing-group --reset-offsets --to-latest --execute --topic student-created
+
+                                 Move the consumer offset of billing-group
+
+                                 For topic student-created
+
+                                 To the latest message
+
+                                 So old messages are skipped
+
+                                  After running this:
+
+                                 Consumer will read only new messages
+
+
+
+                                 // reset above one using below command 
+                                kafka-consumer-groups.bat --bootstrap-server localhost:9092 --group billing-group --reset-offsets --to-earliest --execute --topic student-created
